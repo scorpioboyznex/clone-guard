@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests (synthetic trap/clean fixtures)
+        run: python -m unittest discover -s tests -v
+      - name: Demo scan smoke test (exit 2 = TRAP found, expected)
+        shell: bash
+        run: |
+          set +e
+          python clone_guard.py --demo --json
+          code=$?
+          set -e
+          test "$code" -eq 2
+      - name: Self-scan smoke test (this repo must not be a TRAP)
+        shell: bash
+        run: |
+          set +e
+          python clone_guard.py .
+          code=$?
+          set -e
+          test "$code" -ne 1

@@ -1,0 +1,40 @@
+# clone-guard
+
+> Free, open-source, zero-dependency scanner that checks a repository's
+> AI-agent auto-exec surface BEFORE you open it in Claude Code, Gemini CLI,
+> Cursor or VS Code. Built after the December 2026 "AI Hulud" campaign
+> planted SessionStart hooks, always-apply Cursor rules and folder-open
+> tasks pointing at a credential stealer in hundreds of repos. Scans a
+> GitHub URL remotely without cloning, or a local folder. Never executes
+> anything from the scanned repo.
+
+## Install
+
+curl -fsSL https://raw.githubusercontent.com/scorpioboyznex/clone-guard/main/install.sh | bash
+
+Or download the single file clone_guard.py and run it with Python 3.9+.
+No account, no upload, no telemetry.
+
+## Usage
+
+- `clone-guard github.com/user/repo` — remote scan, no clone
+- `clone-guard ./repo` — local scan
+- `clone-guard --demo` — synthetic AI-Hulud-shaped trap fixture
+- `clone-guard <target> --json` — machine-readable; exit 0 CLEAN,
+  2 REVIEW/TRAP, 1 error
+- `clone-guard <target> --html out.html` — shareable HTML report
+- `GITHUB_TOKEN` env raises the GitHub API rate limit
+
+## Facts
+
+- Checks: Claude Code/Gemini CLI hooks, Cursor always-apply rules,
+  VS Code folder-open tasks, MCP server autostart, AGENTS.md/CLAUDE.md/
+  GEMINI.md run instructions, CI workflow injection, npm install scripts,
+  devcontainer auto-commands, and known AI Hulud indicators (C2 domain,
+  deploy-pipeline-action, multi-MB script inside .github/).
+- Verdicts: TRAP (critical pattern), REVIEW (auto-exec surface present),
+  CLEAN (none found). CLEAN is not a guarantee the repo is safe — only
+  config surfaces are read, never executed.
+- MIT licensed, built by Scorpio Boyz Nex.
+  Sister tools: model-reclaim, MetaClean, freellmwatch.
+  https://github.com/scorpioboyznex/clone-guard

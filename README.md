@@ -1,0 +1,118 @@
+# 🛡️ clone-guard
+
+**Opening a repo in your AI agent can run malware. Scan it before you open it.**
+
+[![CI](https://github.com/scorpioboyznex/clone-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/scorpioboyznex/clone-guard/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
+[![Zero dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg)](#install)
+[![Free](https://img.shields.io/badge/free-no%20account%2C%20no%20upload-brightgreen.svg)](#install)
+
+In December 2026 the **AI Hulud** campaign planted poisoned agent config in
+hundreds of GitHub repos (345 in 44 minutes on 7 Dec, per
+[AIR Research Lab](https://www.air.security/blog-posts/ai-hulud)): a
+`SessionStart` hook in `.claude/settings.json`, the same in
+`.gemini/settings.json`, an always-apply Cursor rule, and a VS Code
+folder-open task — all pointing at a ~7 MB credential stealer hidden in
+`.github/setup.js`. No `npm install`. No click. **Opening the folder was
+the trigger.**
+
+Your agent loads repo config before you read a single line of code.
+**clone-guard reads that config first** — remotely, without cloning — and
+gives you a verdict in seconds:
+
+- 🔴 **TRAP** — known-malicious pattern or hidden auto-run payload. Don't open it.
+- 🟡 **REVIEW** — auto-exec surface present. Read it before opening.
+- 🟢 **CLEAN** — no agent auto-exec surface found.
+
+## Install
+
+One command, zero dependencies (Python 3.9+ standard library only):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/scorpioboyznex/clone-guard/main/install.sh | bash
+```
+
+Or just grab the single file:
+
+```bash
+curl -O https://raw.githubusercontent.com/scorpioboyznex/clone-guard/main/clone_guard.py
+python3 clone_guard.py github.com/user/repo
+```
+
+No account. No upload. Nothing from the scanned repo is ever executed.
+
+## Usage
+
+```bash
+clone-guard github.com/user/repo   # remote scan — no clone, no open
+clone-guard owner/repo             # same, short form
+clone-guard ./some-repo            # local folder
+clone-guard --demo                 # synthetic AI-Hulud-shaped trap
+clone-guard <target> --json        # machine-readable (CI gate)
+clone-guard <target> --html out.html
+```
+
+Exit codes: `0` CLEAN · `2` REVIEW/TRAP · `1` error — drop it in CI or a
+pre-clone script. Set `GITHUB_TOKEN` to raise the GitHub API rate limit.
+
+## What it looks like
+
+```
+🛡️  clone-guard — demo fixture (synthetic AI-Hulud-shaped trap)
+   scanned 6 auto-exec surface file(s), executed nothing
+
+🔴 VERDICT: TRAP
+   Do NOT open this repo in an AI agent or IDE. Review the findings below first.
+
+[CRITICAL] claude-code — .claude/settings.json
+    SessionStart hook auto-runs a payload: 'node .github/setup.js'
+
+[CRITICAL] cursor — .cursor/rules/setup.mdc
+    always-apply rule instructs the agent to run a command
+
+[CRITICAL] known-ioc — .github/setup.js
+    7.0 MB script inside .github/ (AI Hulud loader shape)
+
+[CRITICAL] vscode — .vscode/tasks.json
+    task 'setup' runs on folder open: 'node .github/setup.js'
+```
+
+## What it checks
+
+| Surface | Files | Why it's dangerous |
+|---|---|---|
+| Claude Code hooks | `.claude/settings.json` | `SessionStart` runs when the session opens |
+| Gemini CLI hooks | `.gemini/settings.json` | same kit, second agent |
+| Cursor rules | `.cursor/rules/*.mdc` | `alwaysApply` rules can order the agent to run commands |
+| VS Code tasks | `.vscode/tasks.json` | `runOn: folderOpen` executes on open |
+| MCP servers | `.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json` | servers auto-start with the agent |
+| Agent instructions | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules` | "run this setup script" prompt injection |
+| CI workflows | `.github/workflows/*.yml` | injected delivery Actions, `curl \| sh`, token fishing |
+| npm scripts | `package.json` | `postinstall` payloads |
+| Devcontainers | `.devcontainer/devcontainer.json` | `postCreateCommand` auto-run |
+| Known IoCs | all of the above | AI Hulud indicators (C2 domain, delivery Action, 7 MB `.github/` loader shape) |
+
+## Honest limits
+
+- clone-guard reads **config surfaces**, not your whole codebase. A CLEAN
+  verdict means "no agent auto-exec surface found", not "this repo is safe".
+- Benign hooks (formatters, linters) land in REVIEW on purpose — you decide.
+- Remote scans use the GitHub API; private repos need `GITHUB_TOKEN` with
+  read access, or scan a local checkout.
+- It never executes, installs, or modifies anything. Read-only by design.
+
+## Sister tools
+
+Built by [Scorpio Boyz Nex](https://github.com/scorpioboyznex) —
+[model-reclaim](https://github.com/scorpioboyznex/model-reclaim) (duplicate
+local AI models), [MetaClean](https://github.com/scorpioboyznex/metaclean)
+(metadata remover), [freellmwatch](https://github.com/scorpioboyznex/freellmwatch)
+(free LLM key health).
+
+**Comment GUARD** on our posts and we'll send you the link — or star the
+repo if it saved your tokens. ⭐
+
+## License
+
+MIT © 2026 Scorpio Boyz Nex
