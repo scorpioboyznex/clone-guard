@@ -1,12 +1,31 @@
+<div align="center">
+
+<img src="docs/banner.png" alt="clone-guard — scan a GitHub repo before your AI agent opens it, detect poisoned Claude Code hooks, Cursor rules and VS Code folder-open tasks, neon blue cyberpunk banner" width="100%">
+
 # 🛡️ clone-guard
+
+### Scan a Repo Before Your AI Agent Opens It — Poisoned Hooks, Rules & Folder-Open Tasks
 
 **Opening a repo in your AI agent can run malware. Scan it before you open it.**
 
+Claude Code hooks · Gemini CLI hooks · Cursor rules · VS Code folder-open tasks · MCP autostart · CI injection
+
+[![Free](https://img.shields.io/badge/Free-No_Account_No_Upload-00d4ff?style=for-the-badge)](#install)
 [![CI](https://github.com/scorpioboyznex/clone-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/scorpioboyznex/clone-guard/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
-[![Zero dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg)](#install)
-[![Free](https://img.shields.io/badge/free-no%20account%2C%20no%20upload-brightgreen.svg)](#install)
+[![License: MIT](https://img.shields.io/badge/License-MIT-ff2ea6?style=for-the-badge)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-0891b2?style=for-the-badge)](https://www.python.org/)
+[![Zero Dependencies](https://img.shields.io/badge/Zero-Dependencies-0e7490?style=for-the-badge)](#install)
+[![Nothing Executed](https://img.shields.io/badge/Nothing-Ever_Executed-155e75?style=for-the-badge)](#honest-limits)
+
+**One command. No clone. No account. A verdict in seconds — CLEAN, REVIEW or TRAP.**
+
+<img src="docs/demo.gif" alt="clone-guard demo: opening a poisoned repo runs malware, 345 repos poisoned in 44 minutes, every auto-exec surface scanned, verdict TRAP" width="300">
+
+</div>
+
+---
+
+## 🚨 Why clone-guard?
 
 In December 2026 the **AI Hulud** campaign planted poisoned agent config in
 hundreds of GitHub repos (345 in 44 minutes on 7 Dec, per
@@ -25,7 +44,7 @@ gives you a verdict in seconds:
 - 🟡 **REVIEW** — auto-exec surface present. Read it before opening.
 - 🟢 **CLEAN** — no agent auto-exec surface found.
 
-## Install
+## ⚡ Install
 
 One command, zero dependencies (Python 3.9+ standard library only):
 
@@ -42,7 +61,7 @@ python3 clone_guard.py github.com/user/repo
 
 No account. No upload. Nothing from the scanned repo is ever executed.
 
-## Usage
+## 🧪 Usage
 
 ```bash
 clone-guard github.com/user/repo   # remote scan — no clone, no open
@@ -56,7 +75,7 @@ clone-guard <target> --html out.html
 Exit codes: `0` CLEAN · `2` REVIEW/TRAP · `1` error — drop it in CI or a
 pre-clone script. Set `GITHUB_TOKEN` to raise the GitHub API rate limit.
 
-## What it looks like
+## 👀 What it looks like
 
 ```
 🛡️  clone-guard — demo fixture (synthetic AI-Hulud-shaped trap)
@@ -78,7 +97,7 @@ pre-clone script. Set `GITHUB_TOKEN` to raise the GitHub API rate limit.
     task 'setup' runs on folder open: 'node .github/setup.js'
 ```
 
-## What it checks
+## 🔍 What it checks
 
 | Surface | Files | Why it's dangerous |
 |---|---|---|
@@ -93,7 +112,7 @@ pre-clone script. Set `GITHUB_TOKEN` to raise the GitHub API rate limit.
 | Devcontainers | `.devcontainer/devcontainer.json` | `postCreateCommand` auto-run |
 | Known IoCs | all of the above | AI Hulud indicators (C2 domain, delivery Action, 7 MB `.github/` loader shape) |
 
-## Honest limits
+## ⚖️ Honest limits
 
 - clone-guard reads **config surfaces**, not your whole codebase. A CLEAN
   verdict means "no agent auto-exec surface found", not "this repo is safe".
@@ -102,7 +121,7 @@ pre-clone script. Set `GITHUB_TOKEN` to raise the GitHub API rate limit.
   read access, or scan a local checkout.
 - It never executes, installs, or modifies anything. Read-only by design.
 
-## Sister tools
+## 🦂 Sister tools
 
 Built by [Scorpio Boyz Nex](https://github.com/scorpioboyznex) —
 [model-reclaim](https://github.com/scorpioboyznex/model-reclaim) (duplicate
@@ -110,8 +129,7 @@ local AI models), [MetaClean](https://github.com/scorpioboyznex/metaclean)
 (metadata remover), [freellmwatch](https://github.com/scorpioboyznex/freellmwatch)
 (free LLM key health).
 
-**Comment GUARD** on our posts and we'll send you the link — or star the
-repo if it saved your tokens. ⭐
+Star the repo if it saved your tokens. ⭐
 
 ## License
 
