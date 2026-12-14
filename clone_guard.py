@@ -509,6 +509,12 @@ surface file(s) · executed nothing.</p>
 
 
 def main(argv=None):
+    # Windows consoles may default to cp1252 and choke on emoji.
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     parser = argparse.ArgumentParser(
         prog="clone-guard",
         description="Scan a repo's AI-agent auto-exec surface before opening it.")
